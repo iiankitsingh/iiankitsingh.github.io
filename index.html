@@ -1,51 +1,14 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A technical case study of output contracts, regression testing, and FFmpeg Skill 5.0. By Ankit Singh.">
-<title>An aspect ratio is not a resolution | Ankit Singh's Engineering Notes</title>
-<link rel="canonical" href="https://iiankitsingh.github.io/">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to article</a>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering Notes by Ankit Singh: practical case studies in open source, software correctness and regression testing.">
+<title>Engineering Notes | Ankit Singh</title><link rel="canonical" href="https://iiankitsingh.github.io/"><link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip-link" href="#main">Skip to articles</a>
 <header class="masthead"><div class="top"><a class="brand" href="./">Engineering Notes<span> / Ankit Singh</span></a><a href="https://github.com/iiankitsingh">GitHub profile ↗</a></div></header>
-<main id="main" class="container">
-<div class="eyebrow">Engineering case study <span>·</span> Open source <span>·</span> 5 min read</div>
-<article><h1>An aspect ratio is not a resolution: lessons from FFmpeg Skill 5.0</h1><div class="byline"><strong>Ankit Singh</strong><span>Developer portfolio</span><a href="article.md">Source Markdown</a></div><p><em>How a small video-sizing bug exposed a broader engineering problem: defining the output contract before writing the implementation.</em></p>
-<p>A video automation tool can return a valid MP4, report success and still deliver the wrong product. Consider a landscape recording at 1280 × 720 pixels. You request a vertical version for a mobile-first channel. The tool writes a 406 × 720 file with black padding. The result is approximately 9:16, and it plays normally. But if the publishing pipeline expects a 1080 × 1920 frame, the delivery still fails.</p>
-<p>This was the problem behind <a href="https://github.com/kajisho5/ffmpeg-skill/issues/860">FFmpeg Skill issue #860</a>, and the subject of my contribution through <a href="https://github.com/kajisho5/ffmpeg-skill/pull/936">pull request #936</a>. The resolution eventually became part of version 5.0.0. The interesting part is not how to scale a video. It is what happens when two reasonable interpretations of an apparently simple option collide.</p>
-<h2 id="the-hidden-ambiguity-in-9-16">The hidden ambiguity in 9:16</h2>
-<p>An aspect ratio expresses a proportion between width and height. It does not identify a resolution. Both 720 × 1280 and 1080 × 1920 are precisely 9:16.</p>
-<p>The earlier implementation treated an aspect-only request as a way to derive the frame from the available source dimensions. That is a defensible mathematical default. It avoids automatically enlarging an image, and the output is still approximately the shape requested.</p>
-<p>The problem is that someone converting a landscape clip for a vertical publishing workflow is usually specifying the shape of the deliverable, not asking how large a proportional rectangle can fit within the original frame.</p>
-<p>A caller should not have to work out those dimensions every time. The revised contract defines four common delivery canvases:</p>
-<div class="table-wrap"><table><caption class="sr-only">Default canvas sizes by aspect ratio</caption><thead><tr><th scope="col">Requested aspect</th><th scope="col">Default output frame</th></tr></thead><tbody><tr><td>9:16</td><td>1080 × 1920</td></tr><tr><td>16:9</td><td>1920 × 1080</td></tr><tr><td>1:1</td><td>1080 × 1080</td></tr><tr><td>4:5</td><td>1080 × 1350</td></tr></tbody></table></div>
-<p>These are application defaults, not universal requirements for every website or device. Explicit dimensions remain important when another system requires a different size. A predictable default is useful precisely because the caller can override it.</p>
-<h2 id="canvas-and-content-are-different-decisions">Canvas and content are different decisions</h2>
-<p>Suppose the 1280 × 720 input contains a wide shot of a building. A vertical crop could cut away most of the facade. Padding preserves the scene but leaves unused space. Neither choice is inherently wrong.</p>
-<p>For a 1080 × 1920 target, a landscape image scaled proportionally to fill the available width occupies approximately 1080 × 608 pixels, with padding above and below. That is an illustration of the geometry, not a claim that upscaling creates additional source detail.</p>
-<p>Three decisions belong in separate layers:</p>
-<ul><li><strong>Canvas:</strong> What are the dimensions of the delivered file?</li><li><strong>Fit:</strong> Should the source be contained, cropped to fill, or placed over a background?</li><li><strong>Quality:</strong> Is upscaling acceptable, and should the caller be told when a default reduces the original pixel count?</li></ul>
-<p>Mixing these concerns makes changes difficult to reason about. A developer might adjust padding to improve composition and inadvertently change the dimensions expected by the publishing pipeline. Defining the canvas independently means the visual policy can change while the output size remains stable.</p>
-<h2 id="the-hardest-part-of-a-default-is-consistency">The hardest part of a default is consistency</h2>
-<p>The original contribution exposed a second problem during review. There was more than one route through the application that needed the output dimensions.</p>
-<p>A standalone fitting operation could produce the intended canvas while a render preview or exported editing timeline continued using the previous sizing calculation. Each component might be internally correct yet disagree with the others.</p>
-<p>The proposed fix centralized the sizing decision rather than making the fitting command an exception. That was an important architectural improvement: for the same request, prediction and actual output need a common contract.</p>
-<p>The public <a href="https://github.com/kajisho5/ffmpeg-skill/pull/936">review discussion</a> also highlighted how changing a default affects older regression tests. Some existing crop tests implicitly depended on the former frame dimensions. Their real purpose was to verify crop geometry, not to defend the old default. Explicit sizing turns those tests into a clearer statement of what they are testing.</p>
-<p>A useful regression strategy would therefore test two things separately: the selected default and the transformation on a known canvas. Keep a small source fixture. Exercise the actual entry point. Check the written file, not merely the value returned by a dimension helper. Compare that measurement with any exported timeline or preview.</p>
-<p>This is especially valuable at the extremes. A calculated size might look valid but expose restrictions in an encoder or filter. Unit tests are useful for validating the arithmetic; an integration test asks whether the entire operation really works.</p>
-<h2 id="the-contract-outlasted-the-code">The contract outlasted the code</h2>
-<p>The project was undergoing a significant transition when #936 was reviewed. Version 5.0 replaced its collection of Python scripts with a new unified program. That meant the original patch would not simply be merged as submitted.</p>
-<p>Instead, the maintainer carried the sizing behavior into the new implementation and added a regression test. The <a href="https://github.com/kajisho5/ffmpeg-skill/releases/tag/v5.0.0">5.0.0 release notes</a> identify #860 and #936 among the fixes, and acknowledge my contribution. The <a href="https://github.com/kajisho5/ffmpeg-skill/commit/b9587247e2e1eacbea8311f0f13725bb5bbaa139">upstream rewrite commit</a> records my co-authorship alongside the other contributors.</p>
-<p>That distinction matters: the initial PR was closed, not merged unchanged. The change in behavior is what shipped, as the maintainer confirmed on the PR. The <a href="https://github.com/kajisho5/ffmpeg-skill/blob/v5.0.0/docs/changes-5.0.md">migration guide</a> documents the new interface.</p>
-<h2 id="what-this-means-for-automation">What this means for automation</h2>
-<p>When a command is consumed by an automated workflow, a default value is part of the public interface. It deserves the same care as a required input. A concise option such as <code>--aspect 9:16</code> should have a documented, testable meaning. A success response should be backed by measurements on the actual artifact.</p>
-<p>An explicit output contract lets teams change the implementation without making callers relearn the interface. Start with what the downstream system needs, distinguish the transformation from the deliverable, and ensure the test verifies both.</p>
-<p>That is the larger engineering lesson in this contribution: an implementation can change entirely, but a clear promise to the caller can survive it.</p>
-<p><em>Contribution and draft prepared with automated development assistance. Technical history is linked above; the geometry example is illustrative, not a performance benchmark.</em></p></article>
-</main>
-<footer class="container">Ankit Singh · Engineering Notes <a href="https://github.com/iiankitsingh/iiankitsingh.github.io">Site source ↗</a></footer>
-</body>
-</html>
+<main id="main" class="container index"><div class="eyebrow">Open source · Software engineering</div>
+<h1>Engineering Notes</h1><p class="intro">Technical case studies by Ankit Singh, exploring software correctness, practical debugging and the lessons behind open-source contributions.</p>
+<section aria-labelledby="articles"><h2 id="articles">Articles</h2>
+<div class="article-list">
+<article class="article-card"><div class="label">02 · Unicode and reliability</div><h3><a href="unicode-token-parity/">When one character counts twice: testing Unicode parity across Python and JavaScript</a></h3><p>How an offline token estimator produced contradictory budget decisions, and how production-code regression tests made the results agree.</p><a class="read" href="unicode-token-parity/" aria-label="Read When one character counts twice">Read article →</a></article>
+<article class="article-card"><div class="label">01 · Video engineering</div><h3><a href="ffmpeg-aspect-ratio/">An aspect ratio is not a resolution: lessons from FFmpeg Skill 5.0</a></h3><p>What an aspect-only sizing defect revealed about explicit output contracts, consistent rendering and regression testing.</p><a class="read" href="ffmpeg-aspect-ratio/" aria-label="Read An aspect ratio is not a resolution">Read article →</a></article>
+</div></section></main>
+<footer class="container">Ankit Singh · Engineering Notes <a href="https://github.com/iiankitsingh/iiankitsingh.github.io">Site source ↗</a></footer></body></html>
