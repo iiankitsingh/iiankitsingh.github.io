@@ -1,0 +1,81 @@
+[
+  {
+    "id": "numerical-and-data-engineering",
+    "title": "Numerical and data engineering",
+    "projects": [
+      {
+        "slug": "integer-boundary-conformance-lab",
+        "title": "Exact integers in data pipelines",
+        "description": "Cross-engine conformance experiments with typed identifiers, joins, file boundaries and numerical precision. Includes original fixtures, raw results and independent checks.",
+        "scope": "Deterministic software conformance study; no general library ranking."
+      },
+      {
+        "slug": "mean-ci-under-skewness",
+        "title": "Confidence intervals under skewness",
+        "description": "Reproducible statistical coverage experiments comparing interval methods across controlled distributions and finite-sample conditions.",
+        "scope": "Method validation under specified assumptions; not a universal coverage guarantee."
+      }
+    ]
+  },
+  {
+    "id": "computational-vision-and-spatial",
+    "title": "Computational vision and spatial experiments",
+    "projects": [
+      {
+        "slug": "procedural-visual-grounding-pilot",
+        "title": "Procedural visual grounding",
+        "description": "Synthetic visual scenes and reproducible pointing benchmarks under controlled clutter, appearance shifts and occlusion.",
+        "scope": "Synthetic benchmark and specified controls; no real-world model superiority claim."
+      },
+      {
+        "slug": "procedural-spatial-scene-pilot",
+        "title": "Virtual spatial-scene reasoning",
+        "description": "Invented 2D room and maze fixtures used to evaluate geometric route proposals and graph-search reference methods.",
+        "scope": "Virtual graph conformance only; not physical navigation, accessibility or safety guidance."
+      }
+    ]
+  },
+  {
+    "id": "forecasting-and-environment",
+    "title": "Forecasting and environmental data",
+    "projects": [
+      {
+        "slug": "bike-demand-leakage-audit",
+        "title": "Time-aware demand forecasting",
+        "description": "Historical bike-sharing forecast comparisons with seasonal baselines, time-aware validation and a target-leakage audit.",
+        "scope": "Retrospective benchmark; no prospective deployment or revenue claim."
+      },
+      {
+        "slug": "household-energy-gap-audit",
+        "title": "Meter-data missingness",
+        "description": "Historical meter-data quality audit comparing reconstruction under contiguous and dispersed artificial missingness.",
+        "scope": "One historical household; no occupancy, identity, tariff or savings inference."
+      },
+      {
+        "slug": "climate-trend-window-audit",
+        "title": "Historical climate trend-window sensitivity",
+        "description": "Reproducible historical temperature trend comparisons using published observational data and explicit window-selection rules.",
+        "scope": "Descriptive observed-series analysis; no causal or future projection claim."
+      }
+    ]
+  },
+  {
+    "id": "construction-and-built-environment",
+    "title": "Construction and the built environment",
+    "projects": [
+      {
+        "slug": "india-construction-material-escalation",
+        "title": "Construction-material escalation in India",
+        "description": "An independent working paper on official wholesale-price indices and hypothetical construction-material escalation scenarios.",
+        "scope": "Working paper, not peer reviewed; no actual procurement cost or investment advice.",
+        "paper_path": "india-construction-material-escalation/"
+      },
+      {
+        "slug": "concrete-grouped-validation-audit",
+        "title": "Grouped validation in the concrete-strength benchmark",
+        "description": "Historical machine-learning benchmark audit comparing row-wise and recorded-recipe-group validation.",
+        "scope": "Retrospective benchmark only; not mix design, actual strength assessment or structural safety advice."
+      }
+    ]
+  }
+]
