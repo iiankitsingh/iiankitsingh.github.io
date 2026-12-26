@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from build_research_index import render,validate,MANIFEST,OUT,CANONICAL,GITHUB
+from verify_research_snapshots import MANIFEST as SNAPSHOTS, validate as validate_snapshots
 
 BASE='https://iiankitsingh.github.io/'
 class Page(HTMLParser):
@@ -72,6 +73,12 @@ class Tests(unittest.TestCase):
             self.assertIn(card['scope'],text)
     def test_research_links_resolve_offline(self):
         p=self.page; expected={GITHUB+c['slug'] for c in self.cards}|{GITHUB.rstrip('/'),GITHUB+'iiankitsingh.github.io'}
+        snapshots=validate_snapshots(json.loads(SNAPSHOTS.read_text()),self.sections)
+        for slug,snapshot in snapshots.items():
+            repo=GITHUB+slug;commit=snapshot['commit']
+            result=next(a['path'] for a in snapshot['artifacts'] if a['role']=='selected-results')
+            expected.update({f'{repo}/tree/{commit}',f'{repo}/blob/{commit}/{result}'})
+        expected.add(GITHUB+'iiankitsingh.github.io/blob/main/research/REPRODUCIBILITY.md')
         ext=set()
         for ref in p.links:
             absolute=urljoin(CANONICAL,ref);u=urlparse(absolute)

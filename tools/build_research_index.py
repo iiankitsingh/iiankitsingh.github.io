@@ -5,6 +5,7 @@ from html import escape
 import argparse
 import json
 import re
+from verify_research_snapshots import MANIFEST as SNAPSHOTS, validate as validate_snapshots
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'research' / 'projects.json'
@@ -49,8 +50,11 @@ def validate(sections):
                     raise ValueError(f'Missing local paper: {paper}')
     return sections
 
-def render(sections):
+def render(sections, snapshots=None):
     sections=validate(sections)
+    if snapshots is None:
+        snapshots=json.loads(SNAPSHOTS.read_text(encoding="utf-8"))
+    pinned=validate_snapshots(snapshots,sections)
     nav=' · '.join(f'<a href="#{s["id"]}">{escape(s["title"])}</a>' for s in sections)
     parts=[]
     for section in sections:
@@ -60,6 +64,11 @@ def render(sections):
             title=escape(card['title'])
             desc=escape(card['description'])
             scope=escape(card['scope'])
+            snapshot=pinned[card['slug']]
+            commit=snapshot['commit']
+            version_url=f'{repo}/tree/{commit}'
+            result_path=next(a['path'] for a in snapshot['artifacts'] if a['role']=='selected-results')
+            result_url=f'{repo}/blob/{commit}/{result_path}'
             paper=(f' <a class="read" href="{escape(card["paper_path"],quote=True)}" aria-label="Read the working paper for {title}">Read the working paper →</a>'
                    if 'paper_path' in card else '')
             cards.append(f'''<article class="article-card">
@@ -68,6 +77,7 @@ def render(sections):
 <p>{desc}</p>
 <p><strong>Scope:</strong> {scope}</p>
 <a class="read" href="{repo}" aria-label="Repository and methods for {title}">Repository &amp; methods ↗</a>{paper}
+<p>Recorded source snapshot: <a href="{version_url}" aria-label="Pinned source version for {title}"><code>{commit[:12]}</code> ↗</a> · <a href="{result_url}" aria-label="Selected archived results for {title}">Selected results ↗</a></p>
 </article>''')
         parts.append(f'''<section aria-labelledby="{section["id"]}">
 <h2 id="{section["id"]}">{escape(section["title"])}</h2>
@@ -86,6 +96,7 @@ def render(sections):
 <h1>Selected research projects</h1>
 <p class="intro">A curated index of public repositories with methods, source attribution, reproducible code and results.</p>
 <p>These are independently prepared portfolio research and engineering artifacts, including work developed with automated assistance. They are not represented as peer-reviewed publications or research affiliations. Each repository documents its own assumptions, verification and limitations.</p>
+<p>For version-specific references, each card links a pinned source snapshot observed on {snapshots['observed_date_ist']} (IST), rather than a moving branch. <a href="snapshots.json">Download the source-snapshot manifest (JSON)</a> or <a href="https://github.com/iiankitsingh/iiankitsingh.github.io/blob/main/research/REPRODUCIBILITY.md">read offline verification instructions ↗</a>. The manifest checks selected code/readme/result bytes only; it is not a DOI, formal publication, complete release, or validation of conclusions.</p>
 <nav aria-label="Research categories">{nav}</nav>
 {chr(10).join(parts)}
 </main>

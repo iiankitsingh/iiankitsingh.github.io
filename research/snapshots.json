@@ -1,0 +1,258 @@
+{
+  "schema": "research-source-snapshots-v1",
+  "observed_date_ist": "2026-12-27",
+  "projects": [
+    {
+      "slug": "integer-boundary-conformance-lab",
+      "commit": "a0d14bf9c06c0c673f112ce280677bd5e9d83831",
+      "tree": "a0d14bf9c06c0c673f112ce280677bd5e9d83831",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 10929,
+          "sha256": "3c73a1f83fd02951deac755fddb2f4ef987abb52b468529bfc8a9eef11e71d3f",
+          "git_blob_sha1": "bb82c3ba13ee88040c5dddf846e28b963540aa3d"
+        },
+        {
+          "role": "reference-code",
+          "path": "study.py",
+          "bytes": 12489,
+          "sha256": "5a3ef29918a616b49adc54b6d09ecff9cfd2919c5539e31563271abfe2d19772",
+          "git_blob_sha1": "a694fba4aa8b608fa1da1ad27cd87b27312bcf38"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/results.json",
+          "bytes": 87515,
+          "sha256": "49fefab6997bdcb7e051a1101bd2992c2ceaddd9241edca5931f2775bed4aea5",
+          "git_blob_sha1": "f2c2df23d8f7dead75e70d4ae4f1b54f9d67b9df"
+        }
+      ]
+    },
+    {
+      "slug": "mean-ci-under-skewness",
+      "commit": "bc8d802cfa48976d2c325e2549a4df21c2786f92",
+      "tree": "bc8d802cfa48976d2c325e2549a4df21c2786f92",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 8712,
+          "sha256": "20cbe321842fea66279f6e026165c3c2c449e56e177eb9c634c206981fb22baf",
+          "git_blob_sha1": "353371b7588ca1c0b127a8209a3365eacdbaf68a"
+        },
+        {
+          "role": "reference-code",
+          "path": "simulate.py",
+          "bytes": 7283,
+          "sha256": "7d7a78257df27f449cbf597e243cbf87b7f3ac1c1c115b243c460228ef9f3bd9",
+          "git_blob_sha1": "ab0b2db3c09942dc21c013845917741eaff88490"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/summary.csv",
+          "bytes": 1956,
+          "sha256": "ba5b3e385cff239dcf15cba7d56dc1367998adf436b74fbe7f45e497eafb2859",
+          "git_blob_sha1": "6001a7796d829e7f0701a3d56260c298eefcce95"
+        }
+      ]
+    },
+    {
+      "slug": "procedural-visual-grounding-pilot",
+      "commit": "88646b33c4b4bd0d5e1d67abda3d8eda64f461b7",
+      "tree": "88646b33c4b4bd0d5e1d67abda3d8eda64f461b7",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 12593,
+          "sha256": "bea2f10e53d3debaf56b12c5259d4026860d7b1b0772564a0cc9fa2bac46fa44",
+          "git_blob_sha1": "c91964087b040b236c682e4ae470b4d8267f685c"
+        },
+        {
+          "role": "reference-code",
+          "path": "grounding.py",
+          "bytes": 15968,
+          "sha256": "05ec4ef01632cf95dd815ad30c84069898ca9851a0dc18b9bce61537bcdd0838",
+          "git_blob_sha1": "006fc1c82efc80ddadd8f8fc4006911527954d02"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/test_summary.csv",
+          "bytes": 2641,
+          "sha256": "1ece72fa325671893bb8b5ac5e1b12fd1187472394dc4fd198463de13f28c026",
+          "git_blob_sha1": "8b037e6b0f25da01194829fcbc13a9d392c5c3c0"
+        }
+      ]
+    },
+    {
+      "slug": "procedural-spatial-scene-pilot",
+      "commit": "094bfe44e64fc4c662bfb145cecf569b24b10cce",
+      "tree": "094bfe44e64fc4c662bfb145cecf569b24b10cce",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 14231,
+          "sha256": "c7f0f2cf93a5e69d1c02ff1901e1ed45115a4898cf8fab00c40c906fafeb1e2e",
+          "git_blob_sha1": "48cca85a15882e044605e476a2005e13a7dd7374"
+        },
+        {
+          "role": "reference-code",
+          "path": "evaluate.py",
+          "bytes": 7557,
+          "sha256": "aa1bbf0950f758b7dcfa4a86b8c6eed1d6517e282a22c215206df2c0ef503ab9",
+          "git_blob_sha1": "1588f9c90c2e32df9bdc1c530d46faaeb549d1f8"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/summary.json",
+          "bytes": 78880,
+          "sha256": "6cfcf77220b81dc59549bd3a50595f271aaec0074a30ea7cf50299bb2a9fcd25",
+          "git_blob_sha1": "4dcafbcb92f4c317378193812313b30b2954799d"
+        }
+      ]
+    },
+    {
+      "slug": "bike-demand-leakage-audit",
+      "commit": "07ecaa03f5693ea2a0ab9217c59cfc8d261f0f0c",
+      "tree": "07ecaa03f5693ea2a0ab9217c59cfc8d261f0f0c",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 12849,
+          "sha256": "d48fb55691ddbae9fe080d61018014f8f360af66805d87974e6213977e6213fb",
+          "git_blob_sha1": "322ac9974c61a50da28282bf8f58fc5e872d090e"
+        },
+        {
+          "role": "reference-code",
+          "path": "study.py",
+          "bytes": 7205,
+          "sha256": "db98f6032bf0cbf3e4169799efa553d6a50280fc2b60ff86a9a0213e5b2eeb19",
+          "git_blob_sha1": "10f612038dea15bae4c40aa4ecf675707ccb825b"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/metrics.json",
+          "bytes": 12816,
+          "sha256": "ffd98b416c3949cdec3450ad4f62a93bcc837c5fdf2f8a3909ada1d497449831",
+          "git_blob_sha1": "2cb045bfa7e6cb378a8025dc26ade287cb9af118"
+        }
+      ]
+    },
+    {
+      "slug": "household-energy-gap-audit",
+      "commit": "0131d24d2bc5a855cba392adfff7bf7cbe5b1ea6",
+      "tree": "0131d24d2bc5a855cba392adfff7bf7cbe5b1ea6",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 7541,
+          "sha256": "7c69270fb18564c874e6ec633c1db6acb29ce7ff819c6362226abc5a7af85475",
+          "git_blob_sha1": "4a7a3c641f2a99dff02707c5c94e0653d016b0bc"
+        },
+        {
+          "role": "reference-code",
+          "path": "study.py",
+          "bytes": 6124,
+          "sha256": "6fc66201d44e5e0eb2c35501f686564ab3f6d1c9aa679b7e4778dbb38f6fde9d",
+          "git_blob_sha1": "12adcf763f2a1ee990b936f5b3b6ecee4a79b0a4"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/metrics.json",
+          "bytes": 4742,
+          "sha256": "a6fa585785195cca34ebec0c4d9c13a97de6dfdca5b628edabe8310fe633fc86",
+          "git_blob_sha1": "c2364e3c0eeb9a1a18021a910827cbc5cc586460"
+        }
+      ]
+    },
+    {
+      "slug": "climate-trend-window-audit",
+      "commit": "687c40b8ca3e36bb145a0ad0cf6843e67af220bd",
+      "tree": "687c40b8ca3e36bb145a0ad0cf6843e67af220bd",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 8325,
+          "sha256": "ee4f0c92219f1e1b53b9d3cd45c0ebfb0b46e8f36dde75455526a8ef74b83376",
+          "git_blob_sha1": "48f7120af392bde70ed90d1d9b42ab5fcdf3190e"
+        },
+        {
+          "role": "reference-code",
+          "path": "study.py",
+          "bytes": 5267,
+          "sha256": "85fef66a002b2a0dcf8f00e7695be0717336c1bd914933142ef223b7d312a3b1",
+          "git_blob_sha1": "4668f627c6606f90745b65ef52109f5bf59ba182"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/trends.csv",
+          "bytes": 10800,
+          "sha256": "e09ba09694776ee1c2438bff006f580fc3bbdfecea2cb8c75c2a9375d8ff1080",
+          "git_blob_sha1": "53fea0ba8cf4d1120c839dcb6ea2a98b05504262"
+        }
+      ]
+    },
+    {
+      "slug": "india-construction-material-escalation",
+      "commit": "154481c803c0fc9c83e90dc637b06ca5316b8359",
+      "tree": "154481c803c0fc9c83e90dc637b06ca5316b8359",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 4402,
+          "sha256": "48ace4234c424ce2686e18b2fb7b139da161348ad329603b23f6ca19bec3ab20",
+          "git_blob_sha1": "39b1f594aa40f5a22cd60b10c360f4903fe3d90d"
+        },
+        {
+          "role": "reference-code",
+          "path": "study.py",
+          "bytes": 4258,
+          "sha256": "1b27f07922037ee87344683a0d806c8a70c06c66d8ff1ce7f98d37de6d65b3d2",
+          "git_blob_sha1": "8e9b8257a29232ba5f33b4bff871180df5227526"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/window_summary.csv",
+          "bytes": 1710,
+          "sha256": "fb776af44530f768fd46f76232db0f4b94c5493c29031387ce3ecd4da0388201",
+          "git_blob_sha1": "b989e2b186785e482d49ece84ef28f8cf30ff539"
+        }
+      ]
+    },
+    {
+      "slug": "concrete-grouped-validation-audit",
+      "commit": "2b4e1c1d1470d4dc01430f83526a1f670bb51022",
+      "tree": "2b4e1c1d1470d4dc01430f83526a1f670bb51022",
+      "artifacts": [
+        {
+          "role": "methods-readme",
+          "path": "README.md",
+          "bytes": 8826,
+          "sha256": "611d3dc0dbc4b048425fce453cf5996bc1a7a2a6fc9c51468a7d2e6cb129e816",
+          "git_blob_sha1": "13d51a6fcd6bbd1f64594f5065eedf686d1ee57e"
+        },
+        {
+          "role": "reference-code",
+          "path": "study.py",
+          "bytes": 6170,
+          "sha256": "9ece6458fb0426cd85bd692ef8605cf64631e7f0148e34bc8c591221ba666152",
+          "git_blob_sha1": "db5744a8a8e7be54b371c2b610e9d62842b3c2bd"
+        },
+        {
+          "role": "selected-results",
+          "path": "results/metrics.json",
+          "bytes": 19192,
+          "sha256": "182cf22c95c9eab388130e70b3ef4f5b6f2606d987de323200666d2f6b74d18f",
+          "git_blob_sha1": "42aed4922c530666c78ce8dd92631709c3668c68"
+        }
+      ]
+    }
+  ]
+}
