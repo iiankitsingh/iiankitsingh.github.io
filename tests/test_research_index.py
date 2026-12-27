@@ -79,6 +79,8 @@ class Tests(unittest.TestCase):
             result=next(a['path'] for a in snapshot['artifacts'] if a['role']=='selected-results')
             expected.update({f'{repo}/tree/{commit}',f'{repo}/blob/{commit}/{result}'})
         expected.add(GITHUB+'iiankitsingh.github.io/blob/main/research/REPRODUCIBILITY.md')
+        expected.add(GITHUB+'iiankitsingh.github.io/blob/main/research/REPLAY-MAP.md')
+        expected.add('https://orcid.org/0009-0004-6707-3666')
         ext=set()
         for ref in p.links:
             absolute=urljoin(CANONICAL,ref);u=urlparse(absolute)
