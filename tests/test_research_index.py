@@ -90,6 +90,14 @@ class Tests(unittest.TestCase):
             self.assertTrue(target.is_file(),f'Missing {ref}')
             if u.fragment and target.suffix=='.html':self.assertIn(u.fragment,page(target).ids)
         self.assertEqual(ext,expected)
+    def test_replay_map_table_is_contiguous(self):
+        # A blank line between Markdown rows breaks the single catalog table.
+        lines=(ROOT/'research'/'REPLAY-MAP.md').read_text().splitlines()
+        positions=[i for i,line in enumerate(lines) if line.startswith('|')]
+        self.assertEqual(len(positions),8)  # header, separator and six examples
+        self.assertEqual(positions,list(range(positions[0],positions[0]+len(positions))))
+        self.assertTrue(all(lines[i].count('|')==4 for i in positions))
+        self.assertIn('3798450bd909c81977a3e250d7b066898c9e6f3a',lines[positions[-1]])
     def test_home_navigation_and_sitemap(self):
         home=page(ROOT/'index.html')
         self.assertEqual(home.links.count('research/'),1)
