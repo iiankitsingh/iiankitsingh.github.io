@@ -50,6 +50,8 @@ def validate(manifest, sections):
         for field in ("commit", "tree"):
             if not isinstance(snapshot[field], str) or not HEX40.fullmatch(snapshot[field]):
                 raise ValueError(f"{slug}: invalid {field} identity")
+        if snapshot["commit"] == snapshot["tree"]:
+            raise ValueError(f"{slug}: commit and tree must identify distinct Git object types")
         artifacts = snapshot["artifacts"]
         if not isinstance(artifacts, list) or len(artifacts) != len(ROLES):
             raise ValueError(f"{slug}: expected three selected artifacts")

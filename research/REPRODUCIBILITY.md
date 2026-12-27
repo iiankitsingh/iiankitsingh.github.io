@@ -15,6 +15,20 @@ The manifest includes each repository's exact commit and root tree ID and
 three selected original files: the methods README, primary reference code,
 and one archived result file. It does not enumerate every file or extension.
 
+**Metadata correction (27 December 2026).** The earlier manifest accidentally
+recorded each commit ID again in its root-tree field. The nine tree values
+were corrected by resolving the original commits with local Git
+(`git rev-parse <commit>^{tree}` and `git show -s --format=%T <commit>`).
+All nine original commit IDs and all 27 selected file sizes, Git blob IDs
+and SHA-256 fingerprints were independently checked and remain unchanged.
+The former manifest remains in the site history at
+[9a1a1904](https://github.com/iiankitsingh/iiankitsingh.github.io/blob/9a1a1904992fe598902ea2901ce776ce899d9c86/research/snapshots.json).
+The offline byte checker does not resolve Git trees; to verify a tree, use
+one of the above commands in a checkout containing the recorded commit.
+
+For a concise guide to the different input requirements and documented replay
+limits of five representative extensions, see the [research replay map](REPLAY-MAP.md).
+
 ## Check local bytes without executing project code
 
 Obtain the public repository at the recorded commit (not necessarily today's

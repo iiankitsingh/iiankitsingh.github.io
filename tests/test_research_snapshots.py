@@ -30,6 +30,7 @@ class SnapshotTests(unittest.TestCase):
             lambda m: m["projects"].pop(),
             lambda m: m["projects"].append(copy.deepcopy(m["projects"][0])),
             lambda m: m["projects"][0].update(commit="main"),
+            lambda m: m["projects"][0].update(tree=m["projects"][0]["commit"]),
             lambda m: m["projects"][0]["artifacts"][0].update(sha256="not-a-hash"),
             lambda m: m["projects"][0]["artifacts"][0].update(bytes=True),
             lambda m: m["projects"][0]["artifacts"][1].update(path="README.md"),

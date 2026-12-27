@@ -5,7 +5,7 @@
     {
       "slug": "integer-boundary-conformance-lab",
       "commit": "a0d14bf9c06c0c673f112ce280677bd5e9d83831",
-      "tree": "a0d14bf9c06c0c673f112ce280677bd5e9d83831",
+      "tree": "259b5490b5034eec047e29930ecf60d1716d3af0",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -33,7 +33,7 @@
     {
       "slug": "mean-ci-under-skewness",
       "commit": "bc8d802cfa48976d2c325e2549a4df21c2786f92",
-      "tree": "bc8d802cfa48976d2c325e2549a4df21c2786f92",
+      "tree": "2abdcbe012f4351c49d5250a0123a9b55bc8f9d9",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -61,7 +61,7 @@
     {
       "slug": "procedural-visual-grounding-pilot",
       "commit": "88646b33c4b4bd0d5e1d67abda3d8eda64f461b7",
-      "tree": "88646b33c4b4bd0d5e1d67abda3d8eda64f461b7",
+      "tree": "c6c61481cea46186b584bfa5f327d8b3bdc9be9b",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -89,7 +89,7 @@
     {
       "slug": "procedural-spatial-scene-pilot",
       "commit": "094bfe44e64fc4c662bfb145cecf569b24b10cce",
-      "tree": "094bfe44e64fc4c662bfb145cecf569b24b10cce",
+      "tree": "cca682058a21230860dae5645f7aa5a9e517f68b",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -117,7 +117,7 @@
     {
       "slug": "bike-demand-leakage-audit",
       "commit": "07ecaa03f5693ea2a0ab9217c59cfc8d261f0f0c",
-      "tree": "07ecaa03f5693ea2a0ab9217c59cfc8d261f0f0c",
+      "tree": "74250dcbb62751ce0f83851b319c4f670c15b093",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -145,7 +145,7 @@
     {
       "slug": "household-energy-gap-audit",
       "commit": "0131d24d2bc5a855cba392adfff7bf7cbe5b1ea6",
-      "tree": "0131d24d2bc5a855cba392adfff7bf7cbe5b1ea6",
+      "tree": "a4c84dff9b65867599469b437e405bf2cbe8fc57",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -173,7 +173,7 @@
     {
       "slug": "climate-trend-window-audit",
       "commit": "687c40b8ca3e36bb145a0ad0cf6843e67af220bd",
-      "tree": "687c40b8ca3e36bb145a0ad0cf6843e67af220bd",
+      "tree": "11fd6e0dabb07a48103e1a29f393c177df67de6d",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -201,7 +201,7 @@
     {
       "slug": "india-construction-material-escalation",
       "commit": "154481c803c0fc9c83e90dc637b06ca5316b8359",
-      "tree": "154481c803c0fc9c83e90dc637b06ca5316b8359",
+      "tree": "a8966e96a6c00a19d6fd8f09c592525be0ebf0cf",
       "artifacts": [
         {
           "role": "methods-readme",
@@ -229,7 +229,7 @@
     {
       "slug": "concrete-grouped-validation-audit",
       "commit": "2b4e1c1d1470d4dc01430f83526a1f670bb51022",
-      "tree": "2b4e1c1d1470d4dc01430f83526a1f670bb51022",
+      "tree": "c65bc6ae55b6f4dd708cc3d77a1ab4d696bfeacf",
       "artifacts": [
         {
           "role": "methods-readme",
