@@ -1,6 +1,6 @@
 # Research notes catalog
 
-Snapshot: December 31, 2026 (01:49 IST). **81 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
+Snapshot: December 31, 2026 (02:00 IST). **82 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
 
 For the newest additions beyond this snapshot, browse the [research directory](https://github.com/iiankitsingh/iiankitsingh.github.io/tree/main/research). The separate [project showcase](https://iiankitsingh.github.io/research/) remains unchanged.
 
@@ -90,7 +90,7 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [SQLite window frame semantics study](sqlite-window-frame-semantics-study.md)
 - [Xarray cross orientation audit](xarray-cross-orientation-audit.md)
 
-## Recent additions (12)
+## Recent additions (13)
 
 - [Competing risks cumulative incidence study](competing-risks-cumulative-incidence-study.md)
 - [Distributed quantile rollup histogram study](distributed-quantile-rollup-histogram-study.md)
@@ -104,3 +104,4 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [Poisson binomial upper tail stability study](poisson-binomial-upper-tail-stability-study.md)
 - [Distributed session count boundary study](distributed-session-count-boundary-study.md)
 - [Xarray rolling ddof bottleneck pr comparison](xarray-rolling-ddof-bottleneck-pr-comparison.md)
+- [D3 scott threshold explicit domain audit](d3-scott-threshold-explicit-domain-audit.md)
