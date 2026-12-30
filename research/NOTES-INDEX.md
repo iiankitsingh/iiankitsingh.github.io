@@ -1,6 +1,6 @@
 # Research notes catalog
 
-Snapshot: December 30, 2026. **69 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
+Snapshot: December 31, 2026 (00:37 IST). **77 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
 
 For the newest additions beyond this snapshot, browse the [research directory](https://github.com/iiankitsingh/iiankitsingh.github.io/tree/main/research). The separate [project showcase](https://iiankitsingh.github.io/research/) remains unchanged.
 
@@ -89,3 +89,14 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [SQLite window exclude peer group study](sqlite-window-exclude-peer-group-study.md)
 - [SQLite window frame semantics study](sqlite-window-frame-semantics-study.md)
 - [Xarray cross orientation audit](xarray-cross-orientation-audit.md)
+
+## Recent additions (8)
+
+- [Competing risks cumulative incidence study](competing-risks-cumulative-incidence-study.md)
+- [Distributed quantile rollup histogram study](distributed-quantile-rollup-histogram-study.md)
+- [Irregular time weighted sampling study](irregular-time-weighted-sampling-study.md)
+- [Pca eigengap subspace stability study](pca-eigengap-subspace-stability-study.md)
+- [Rolling distinct count expiry study](rolling-distinct-count-expiry-study.md)
+- [Selective label verification auc study](selective-label-verification-auc-study.md)
+- [Stockout censored demand forecast evaluation study](stockout-censored-demand-forecast-evaluation-study.md)
+- [Target encoding cross fitting cardinality study](target-encoding-cross-fitting-cardinality-study.md)
