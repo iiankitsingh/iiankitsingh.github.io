@@ -1,6 +1,6 @@
 # Research notes catalog
 
-Snapshot: December 31, 2026 (03:02 IST). **84 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
+Snapshot: December 31, 2026 (03:31 IST). **85 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
 
 For the newest additions beyond this snapshot, browse the [research directory](https://github.com/iiankitsingh/iiankitsingh.github.io/tree/main/research). The separate [project showcase](https://iiankitsingh.github.io/research/) remains unchanged.
 
@@ -90,7 +90,7 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [SQLite window frame semantics study](sqlite-window-frame-semantics-study.md)
 - [Xarray cross orientation audit](xarray-cross-orientation-audit.md)
 
-## Recent additions (15)
+## Recent additions (16)
 
 - [Competing risks cumulative incidence study](competing-risks-cumulative-incidence-study.md)
 - [Distributed quantile rollup histogram study](distributed-quantile-rollup-histogram-study.md)
@@ -107,3 +107,4 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [D3 scott threshold explicit domain audit](d3-scott-threshold-explicit-domain-audit.md)
 - [Weighted mixture log-density stability study](weighted-mixture-log-density-stability-study.md)
 - [Temporal dimension validity join study](temporal-dimension-validity-join-study.md)
+- [Importance-weighted proportion coverage study](importance-weighted-proportion-coverage-study.md)
