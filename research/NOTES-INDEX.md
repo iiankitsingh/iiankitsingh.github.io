@@ -1,6 +1,6 @@
 # Research notes catalog
 
-Snapshot: December 31, 2026 (06:02 IST). **90 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
+Snapshot: December 31, 2026 (06:32 IST). **91 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
 
 For the newest additions beyond this snapshot, browse the [research directory](https://github.com/iiankitsingh/iiankitsingh.github.io/tree/main/research). The separate [project showcase](https://iiankitsingh.github.io/research/) remains unchanged.
 
@@ -90,7 +90,7 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [SQLite window frame semantics study](sqlite-window-frame-semantics-study.md)
 - [Xarray cross orientation audit](xarray-cross-orientation-audit.md)
 
-## Recent additions (21)
+## Recent additions (22)
 
 - [Competing risks cumulative incidence study](competing-risks-cumulative-incidence-study.md)
 - [Distributed quantile rollup histogram study](distributed-quantile-rollup-histogram-study.md)
@@ -113,3 +113,4 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [scikit-learn integer ranking metric precision study](sklearn-integer-ranking-metric-precision-study.md)
 - [pandas MultiIndex groupby null join review](pandas-multiindex-groupby-null-join-review.md)
 - [pandas fractional time-window review](pandas-fractional-time-window-review.md)
+- [SciPy skewness and kurtosis at extreme scales](scipy-skew-kurtosis-extreme-scale-review.md)
