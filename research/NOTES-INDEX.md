@@ -1,6 +1,6 @@
 # Research notes catalog
 
-Snapshot: December 31, 2026 (08:34 IST). **95 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
+Snapshot: December 31, 2026 (12:10 IST). **96 independent research and validation notes** listed by topic. This catalog links published files in this repository; it is not an upstream contribution ledger or a list of peer-reviewed papers. It does not imply endorsement, acceptance or merger by any upstream project.
 
 For the newest additions beyond this snapshot, browse the [research directory](https://github.com/iiankitsingh/iiankitsingh.github.io/tree/main/research). The separate [project showcase](https://iiankitsingh.github.io/research/) remains unchanged.
 
@@ -90,7 +90,7 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [SQLite window frame semantics study](sqlite-window-frame-semantics-study.md)
 - [Xarray cross orientation audit](xarray-cross-orientation-audit.md)
 
-## Recent additions (26)
+## Recent additions (27)
 
 - [Competing risks cumulative incidence study](competing-risks-cumulative-incidence-study.md)
 - [Distributed quantile rollup histogram study](distributed-quantile-rollup-histogram-study.md)
@@ -118,3 +118,4 @@ For the newest additions beyond this snapshot, browse the [research directory](h
 - [DuckDB ordered-set quantile alias parity](duckdb-ordered-set-quantile-alias-study.md)
 - [Optax mixed-precision power iteration review](optax-power-iteration-mixed-precision-review.md)
 - [Optax cosine schedule tail precision review](optax-cosine-schedule-tail-precision-review.md)
+- [PyIceberg Avro named-type interoperability review](iceberg-avro-named-type-interoperability-review.md)
